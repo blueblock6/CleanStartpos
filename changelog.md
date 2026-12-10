@@ -1,3 +1,7 @@
+# 2.2.2
+
+- Fixed Camera Offset having no effect on single-player Cube & Robot start positions and when Free Mode is enabled
+
 # 2.2.1
 
 - Changed Create StartPos sprite to have more contrast (sprite by Alphalaneous)

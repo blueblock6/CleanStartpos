@@ -8,7 +8,7 @@
 	},
 	"id": "blueblock6.cleanstartpos",
 	"name": "Clean StartPos",
-	"version": "v2.2.1",
+	"version": "v2.2.2",
 	"developer": "BlueBlock6",
 	"description": "Adds more features to start positions",
 	"dependencies": {
