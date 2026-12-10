@@ -79,8 +79,11 @@ void HookedGJBaseGameLayer::loadStartPosObject(StartPosObject* startPos) {
 
     GJBaseGameLayer::loadStartPosObject(startPos);
 
+    constexpr int CUBE_MODE = 0;
+    constexpr int ROBOT_MODE = 5;
     int startMode = p1->m_startSettings->m_startMode;
-    if(p1->m_startSettings->m_freeMode || (!p1->m_startSettings->m_startDual && (startMode == 0 || startMode == 5))) {
+    bool isSingleCubeOrRobot = !p1->m_startSettings->m_startDual && (startMode == CUBE_MODE || startMode == ROBOT_MODE);
+    if(p1->m_startSettings->m_freeMode || isSingleCubeOrRobot) {
         m_gameState.m_cameraPosition.y += p1->cameraOffset() * 30;
     } else {
         auto offset = GameObject::createWithKey(286); // dual portal
