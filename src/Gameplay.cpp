@@ -79,7 +79,11 @@ void HookedGJBaseGameLayer::loadStartPosObject(StartPosObject* startPos) {
 
     GJBaseGameLayer::loadStartPosObject(startPos);
 
-    if(m_player2 && !p1->m_startSettings->m_freeMode) {
+    int startMode = p1->m_startSettings->m_startMode;
+    if(p1->m_startSettings->m_freeMode || (!p1->m_startSettings->m_startDual && (startMode == 0 || startMode == 5))) {
+        // no borders to move (free mode, or single cube / robot): shift the camera itself
+        m_gameState.m_cameraPosition.y += p1->cameraOffset() * 30;
+    } else {
         auto offset = GameObject::createWithKey(286); // dual portal
         offset->m_startPosition = p1->m_startPosition;
         offset->m_startPosition.y += p1->cameraOffset() * 30;
