@@ -125,6 +125,8 @@ void HookedCreateStartPosPopup::onCreate(CCObject* sender) {
     std::string newString = levelString + p1String + ";" + p2String + ";";
     pl->m_level->m_levelString = ZipUtils::compressString(newString, false, -1, 11);
 
+    p2->m_isInvisible = true;
+
     CreateStartPosPopup::onClose(sender);
 }
 

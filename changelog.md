@@ -1,6 +1,7 @@
 # 2.2.2
 
-- Fixed Camera Offset having no effect on single-player Cube & Robot start positions and when Free Mode is enabled
+- Fixed Camera Offset not applying to Cube & Robot or when Free Mode is enabled (regression)
+- Fixed Player 2 StartPos being visible when created in PlayLayer
 
 # 2.2.1
 

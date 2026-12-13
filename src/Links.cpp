@@ -10,7 +10,7 @@ void HookedGameObject::customSetup() {
         auto startPos = modify_cast<HookedStartPosObject*>(this);
         getBGL()->addLink(startPos);
         if(m_objectID == 34 && startPos->linkId() != 0 && PlayLayer::get()) {
-            m_isHide = true;
+            m_isInvisible = true;
         }
     }
 }
