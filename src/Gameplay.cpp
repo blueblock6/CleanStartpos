@@ -79,7 +79,13 @@ void HookedGJBaseGameLayer::loadStartPosObject(StartPosObject* startPos) {
 
     GJBaseGameLayer::loadStartPosObject(startPos);
 
-    if(m_player2 && !p1->m_startSettings->m_freeMode) {
+    constexpr int CUBE_MODE = 0;
+    constexpr int ROBOT_MODE = 5;
+    int startMode = p1->m_startSettings->m_startMode;
+    bool isSingleCubeOrRobot = !p1->m_startSettings->m_startDual && (startMode == CUBE_MODE || startMode == ROBOT_MODE);
+    if(p1->m_startSettings->m_freeMode || isSingleCubeOrRobot) {
+        m_gameState.m_cameraPosition.y += p1->cameraOffset() * 30;
+    } else {
         auto offset = GameObject::createWithKey(286); // dual portal
         offset->m_startPosition = p1->m_startPosition;
         offset->m_startPosition.y += p1->cameraOffset() * 30;
@@ -89,13 +95,13 @@ void HookedGJBaseGameLayer::loadStartPosObject(StartPosObject* startPos) {
 
         GameObjectType mode;
         if(p2 != nullptr) {
-            if(isLargeDual(p1->m_startSettings->m_startMode) || isLargeDual(p2->m_startSettings->m_startMode)) {
+            if(isLargeDual(startMode) || isLargeDual(p2->m_startSettings->m_startMode)) {
                 mode = GameObjectType::ShipPortal;
             } else {
                 mode = GameObjectType::CubePortal;
             }
         } else {
-            mode = objectTypeForMode(p1->m_startSettings->m_startMode);
+            mode = objectTypeForMode(startMode);
         }
 
         this->updateDualGround(m_player1, static_cast<int>(mode), true, 0.f);
